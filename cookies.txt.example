@@ -1,11 +1,26 @@
-# 把浏览器里的登录态填到这里，两种格式都认：
+# cookies.txt 格式说明
+# 用法：复制本文件为 cookies.txt，把下面的值换成你自己的
 #
-# 格式 A（推荐，浏览器插件 Get cookies.txt LOCALLY 导出的 Netscape 格式）：
+# 从哪里取：
+#   浏览器登录 https://www.pixiv.net → F12 → 应用(Application) → Cookie → https://www.pixiv.net
+#   找到 PHPSESSID 和 device_token，双击「值」那一列复制
+#   （PHPSESSID 是 HttpOnly 的，控制台 document.cookie 读不到，必须用这个面板）
+#
+# 格式 A：一行一个 键=值（推荐，手写方便）
+#   注意不要带 "Cookie: " 前缀，也不要一行写多个用分号连
+PHPSESSID=你的PHPSESSID
+device_token=你的device_token
+#
+# 格式 B：Netscape 格式（Get cookies.txt LOCALLY 等插件导出的那种，tab 分隔）
+#   两种格式可以混在同一个文件里
 # .pixiv.net	TRUE	/	TRUE	1893456000	PHPSESSID	你的PHPSESSID
 # .pixiv.net	TRUE	/	TRUE	1893456000	device_token	你的device_token
 #
-# 格式 B（手写）：
-# PHPSESSID=你的PHPSESSID
-# device_token=你的device_token
+# 可选字段（不是必需，且会过期、绑出口 IP，换代理后失效，拿不准就别写）：
+# cf_clearance=...
+# __cf_bm=...
 #
-# 复制这个文件为 cookies.txt 后填写。
+# 判断是否填对：跑这条命令，返回里出现 "userData":{"id": 就说明成功了
+#   python -c "import types;from pixiv_dl import make_session;s,k=make_session(types.SimpleNamespace(cookie='cookies.txt',proxy=None,no_impersonate=True));r=s.get('https://www.pixiv.net/ajax/user/self',timeout=30);print(r.status_code,r.text[:120])"
+#
+# 安全：PHPSESSID 等同于账号密码，不要提交到 Git，不要发给别人。
