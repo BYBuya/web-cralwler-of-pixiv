@@ -1,0 +1,11 @@
+# 把浏览器里的登录态填到这里，两种格式都认：
+#
+# 格式 A（推荐，浏览器插件 Get cookies.txt LOCALLY 导出的 Netscape 格式）：
+# .pixiv.net	TRUE	/	TRUE	1893456000	PHPSESSID	你的PHPSESSID
+# .pixiv.net	TRUE	/	TRUE	1893456000	device_token	你的device_token
+#
+# 格式 B（手写）：
+# PHPSESSID=你的PHPSESSID
+# device_token=你的device_token
+#
+# 复制这个文件为 cookies.txt 后填写。
